@@ -4,7 +4,7 @@ Partita lit votre propre bibliothèque musicale depuis un serveur compatible Sub
 • Un écran Bibliothèque avec albums, artistes, playlists et genres en onglets
 • Tris : A–Z, ajoutés récemment, écoutés récemment, les plus écoutés, année, artiste, aléatoire
 • Grille ou liste, et un index A–Z sur le côté pour parcourir des milliers d'albums
-• Genres regroupés en familles (rock, jazz, électronique…), sous-genres en dessous ; choisissez-en plusieurs et écoutez tous leurs titres ensemble
+• Genres regroupés en familles (rock, jazz, électronique…), sous-genres en dessous ; les graphies d'un même genre (« Synth-Pop », « Synthpop ») réunies en une seule tuile
 
 <b>Un mini-lecteur qu'on touche sans regarder</b>
 • Pochette plus grande, bouton précédent et grand bouton de lecture rond

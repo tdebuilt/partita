@@ -4,7 +4,7 @@ Partita plays your own music library from a Subsonic-compatible server: Navidrom
 • A Library screen with albums, artists, playlists and genres as tabs
 • Sorts: A–Z, recently added, recently played, most played, year, artist, random
 • Grid or list, and an A–Z index on the side to jump through thousands of albums
-• Genres grouped into families (rock, jazz, electronic…), with sub-genres underneath; pick several and play all their tracks together
+• Genres grouped into families (rock, jazz, electronic…), with sub-genres underneath; spellings of one genre ("Synth-Pop", "Synthpop") merged into one
 
 <b>A mini player you can hit without looking</b>
 • Bigger cover, a previous button and a large round play button

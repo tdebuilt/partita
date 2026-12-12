@@ -24,7 +24,7 @@ releases merge with few conflicts.
 | `player_header_bottom_sheet.xml`, `PlayerBottomSheetFragment.java` | Mini player: 56 dp cover, previous button, large round play button; calls `CoverTint` |
 | `MainActivity.java`, `res/values/dimens.xml` | Mini player height 72 dp instead of 56 |
 | `Preferences.kt`, `global_preferences.xml` | Tile size L (3) by default instead of XL |
-| `SongRepository.java` (`getSongsByGenres`) | Tracks of several genres add up without duplicates (merged genres); each answer used to replace the previous one |
+| `SongRepository.java` (`getSongsByGenres`) | Tracks of a genre's spelling variants add up without duplicates (merged genres); each answer used to replace the previous one |
 | `fork/version.properties` | Partita version, applied over upstream numbering |
 
 The application id changes, the `namespace` does not (`com.eddyizm.tempus`, `R` class): upstream code stays

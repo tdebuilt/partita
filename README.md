@@ -14,8 +14,8 @@ What Partita changes:
 
 - **A Library screen built for big collections**: albums, artists, playlists and genres as tabs, sorts
   (A–Z, added, played, most played, year, artist, random), grid or list, and an A–Z index on the side.
-- **Genres grouped into families** (rock, jazz, electronic...), with sub-genres underneath; picking several
-  genres plays all their tracks together.
+- **Genres grouped into families** (rock, jazz, electronic...), with sub-genres underneath; spellings of one
+  genre ("Synth-Pop", "Synthpop") are merged into one tile that plays all their tracks.
 - **A larger mini player**: bigger cover, a previous button and a large round play button, tinted from
   the cover of the current track.
 
