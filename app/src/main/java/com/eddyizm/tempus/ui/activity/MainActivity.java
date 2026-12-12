@@ -428,19 +428,19 @@ public class MainActivity extends BaseActivity {
         // Ignore orientation change, bottom navbar always hidden
         if (Preferences.getHideBottomNavbarOnPortrait()) {
             navigationController.setNavbarVisibility(false);
-            bottomSheetController.setPeekHeight(56, displayDensity);
+            bottomSheetController.setPeekHeight(72, displayDensity); // Partita: taller mini player (56 upstream)
             navigationController.setSystemBarsVisibility(this, !isLandscape);
             return;
         }
 
         if (!isLandscape) {
             // Show app navbar + show system bars
-            bottomSheetController.setPeekHeight(136, displayDensity);
+            bottomSheetController.setPeekHeight(152, displayDensity); // Partita: 72 + 80 navbar (136 upstream)
             navigationController.setNavbarVisibility(true);
             navigationController.setSystemBarsVisibility(this, true);
         } else {
             // Hide app navbar + hide system bars
-            bottomSheetController.setPeekHeight(56, displayDensity);
+            bottomSheetController.setPeekHeight(72, displayDensity); // Partita: taller mini player (56 upstream)
             navigationController.setNavbarVisibility(false);
             navigationController.setSystemBarsVisibility(this, false);
         }

@@ -25,3 +25,8 @@ app/degoogled/
 app/play/
 .agents/
 .kotlin
+
+# Partita fork: release signing, never committed
+/keystore.properties
+*.jks
+*.keystore

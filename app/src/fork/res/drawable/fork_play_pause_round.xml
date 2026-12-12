@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Partita fork: large round play/pause of the mini player. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="@color/titleTextColor" />
+                </shape>
+            </item>
+            <item android:drawable="@drawable/fork_ic_pause_on_circle" android:gravity="center" android:width="26dp" android:height="26dp" />
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="@color/titleTextColor" />
+                </shape>
+            </item>
+            <item android:drawable="@drawable/fork_ic_play_on_circle" android:gravity="center" android:width="26dp" android:height="26dp" />
+        </layer-list>
+    </item>
+</selector>

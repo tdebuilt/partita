@@ -1162,8 +1162,8 @@ object Preferences {
 
     @JvmStatic
     fun getTileSize(): Int {
-        val parsed = App.getInstance().preferences.getString(TILE_SIZE, "2")?.toIntOrNull()
-        return parsed?.takeIf { it in 2..6 } ?: 2
+        val parsed = App.getInstance().preferences.getString(TILE_SIZE, "3")?.toIntOrNull()
+        return parsed?.takeIf { it in 2..6 } ?: 3
     }
 
     @JvmStatic

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Partita fork: one genre chip of the Genres tab, name and track count. -->
+<com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Material3.Chip.Suggestion"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textColor="?attr/colorOnSecondaryContainer"
+    app:chipBackgroundColor="?attr/colorSecondaryContainer"
+    app:chipCornerRadius="18dp"
+    app:chipStrokeWidth="0dp" />

@@ -1,1 +1,1 @@
-An open-source and privacy focused music client for Subsonic
+Music player for Subsonic and Navidrome servers, built for big libraries

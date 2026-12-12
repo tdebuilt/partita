@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Partita fork: section title of the Genres tab, upper-cased in code so a note can stay in lower case. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fork_library_title"
+    style="@style/LabelMedium"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="5dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="8dp"
+    android:letterSpacing="0.06"
+    android:textSize="12sp"
+    android:textColor="?attr/colorOnSurfaceVariant" />

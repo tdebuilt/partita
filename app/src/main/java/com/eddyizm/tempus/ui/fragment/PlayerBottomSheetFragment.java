@@ -300,7 +300,9 @@ public class PlayerBottomSheetFragment extends Fragment {
                                 mediaMetadata.extras.getString("coverArtId"), CustomGlideRequest.ResourceType.Radio));
                 request = RadioCoverArtDownloader.applyLocalFileSignature(request, mediaMetadata.artworkUri);
                 request.into(bind.playerHeaderLayout.playerHeaderMediaCoverImage);
+                com.eddyizm.tempus.fork.CoverTint.update(requireContext(), null); // Partita fork
             } else {
+                com.eddyizm.tempus.fork.CoverTint.update(requireContext(), mediaMetadata.extras.getString("coverArtId")); // Partita fork
                 CustomGlideRequest.Builder
                         .from(requireContext(), mediaMetadata.extras.getString("coverArtId"), CustomGlideRequest.ResourceType.Song)
                         .build()
@@ -318,12 +320,14 @@ public class PlayerBottomSheetFragment extends Fragment {
                     bind.playerHeaderLayout.playerHeaderFastForwardMediaButton.setVisibility(View.VISIBLE);
                     bind.playerHeaderLayout.playerHeaderRewindMediaButton.setVisibility(View.VISIBLE);
                     bind.playerHeaderLayout.playerHeaderNextMediaButton.setVisibility(View.GONE);
+                    bind.playerHeaderLayout.playerHeaderPreviousMediaButton.setVisibility(View.GONE);
                     break;
                 case Constants.MEDIA_TYPE_MUSIC:
                 default:
                     bind.playerHeaderLayout.playerHeaderFastForwardMediaButton.setVisibility(View.GONE);
                     bind.playerHeaderLayout.playerHeaderRewindMediaButton.setVisibility(View.GONE);
                     bind.playerHeaderLayout.playerHeaderNextMediaButton.setVisibility(View.VISIBLE);
+                    bind.playerHeaderLayout.playerHeaderPreviousMediaButton.setVisibility(View.VISIBLE);
                     break;
             }
         }
@@ -359,6 +363,11 @@ public class PlayerBottomSheetFragment extends Fragment {
         bind.playerHeaderLayout.playerHeaderNextMediaButton.setOnClickListener(view -> {
             if (com.eddyizm.tempus.lan.LanRemoteSession.isActive()) com.eddyizm.tempus.lan.LanRemoteSession.command("next");
             else bind.getRoot().findViewById(R.id.exo_next).performClick();
+        });
+        // Partita fork: "previous" in the mini player.
+        bind.playerHeaderLayout.playerHeaderPreviousMediaButton.setOnClickListener(view -> {
+            if (com.eddyizm.tempus.lan.LanRemoteSession.isActive()) com.eddyizm.tempus.lan.LanRemoteSession.command("previous");
+            else bind.getRoot().findViewById(R.id.exo_prev).performClick();
         });
         bind.playerHeaderLayout.playerHeaderRewindMediaButton.setOnClickListener(view -> bind.getRoot().findViewById(R.id.exo_rew).performClick());
         bind.playerHeaderLayout.playerHeaderFastForwardMediaButton.setOnClickListener(view -> bind.getRoot().findViewById(R.id.exo_ffwd).performClick());

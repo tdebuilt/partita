@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fork_library_empty">Rien ici pour l\'instant</string>
+
+    <string name="fork_sort_name">A–Z</string>
+    <string name="fork_sort_added">Ajoutés</string>
+    <string name="fork_sort_played">Écoutés</string>
+    <string name="fork_sort_most_played">Plus écoutés</string>
+    <string name="fork_sort_year">Année</string>
+    <string name="fork_sort_artist">Artiste</string>
+    <string name="fork_sort_random">Aléatoire</string>
+    <string name="fork_sort_ascending">%1$s, ordre croissant</string>
+    <string name="fork_sort_descending">%1$s, ordre décroissant</string>
+    <string name="fork_sort_reshuffle">%1$s, appuyer encore pour un nouveau tirage</string>
+
+    <string name="fork_tile_size_title">Taille des tuiles</string>
+    <string name="fork_tile_list">Liste</string>
+    <string name="fork_tile_list_summary">une ligne par élément</string>
+    <plurals name="fork_tile_columns">
+        <item quantity="one">%d colonne</item>
+        <item quantity="many">%d colonnes</item>
+        <item quantity="other">%d colonnes</item>
+    </plurals>
+
+    <string name="fork_menu_folders">Dossiers</string>
+    <string name="fork_menu_settings">Réglages</string>
+    <string name="fork_menu_about">À propos</string>
+    <string name="fork_no_folders">Le serveur ne liste aucun dossier de musique</string>
+    <string name="fork_about_message">%1$s %2$s\n\nFork de Tempus %3$s, sous licence GPL-3.0. Sources : github.com/tdebuilt/partita.</string>
+
+    <string name="fork_index_description">Index alphabétique</string>
+    <string name="fork_index_letter">Aller à %1$s</string>
+
+    <plurals name="fork_album_count">
+        <item quantity="one">%d album</item>
+        <item quantity="many">%d albums</item>
+        <item quantity="other">%d albums</item>
+    </plurals>
+    <plurals name="fork_track_count">
+        <item quantity="one">%d titre</item>
+        <item quantity="many">%d titres</item>
+        <item quantity="other">%d titres</item>
+    </plurals>
+
+    <string name="fork_player_previous">Précédent</string>
+    <string name="fork_genres_families">Genres</string>
+    <string name="fork_genres_subgenres">Sous-genres</string>
+    <string name="fork_genres_others">Autres genres</string>
+    <string name="fork_genres_top">Les plus fournis</string>
+    <string name="fork_genre_chip_description">%1$s, %2$s</string>
+    <plurals name="fork_genre_variants">
+        <item quantity="one">%d écriture</item>
+        <item quantity="many">%d écritures</item>
+        <item quantity="other">%d écritures</item>
+    </plurals>
+</resources>

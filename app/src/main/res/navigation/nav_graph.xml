@@ -64,9 +64,9 @@
     </fragment>
     <fragment
         android:id="@+id/libraryFragment"
-        android:name="com.eddyizm.tempus.ui.fragment.LibraryFragment"
+        android:name="com.eddyizm.tempus.fork.library.ForkLibraryFragment"
         android:label="LibraryFragment"
-        tools:layout="@layout/fragment_library">
+        tools:layout="@layout/fork_fragment_library">
         <action
             android:id="@+id/action_libraryFragment_to_artistCatalogueFragment"
             app:destination="@id/artistCatalogueFragment" />

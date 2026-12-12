@@ -1,0 +1,24 @@
+Partita lit votre propre bibliothèque musicale depuis un serveur compatible Subsonic : Navidrome, Gonic, LMS, Nextcloud Music, Ampache, Airsonic Advanced et d'autres.
+
+<b>Pensé pour les grandes collections</b>
+• Un écran Bibliothèque avec albums, artistes, playlists et genres en onglets
+• Tris : A–Z, ajoutés récemment, écoutés récemment, les plus écoutés, année, artiste, aléatoire
+• Grille ou liste, et un index A–Z sur le côté pour parcourir des milliers d'albums
+• Genres regroupés en familles (rock, jazz, électronique…), sous-genres en dessous ; choisissez-en plusieurs et écoutez tous leurs titres ensemble
+
+<b>Un mini-lecteur qu'on touche sans regarder</b>
+• Pochette plus grande, bouton précédent et grand bouton de lecture rond
+• Teinté d'après la pochette du titre en cours
+
+<b>Tout ce qu'un client Subsonic doit faire</b>
+• Lecture en streaming et téléchargements hors ligne, transcodage
+• Lecture sans blanc, ReplayGain, égaliseur
+• Playlists, mix instantané, favoris, scrobbling vers votre serveur
+• Podcasts et radios internet
+• Lecture à distance sur un autre appareil du réseau local
+• Android Auto, widget, thèmes clair et sombre, nombreuses langues
+
+<b>Respectueux de la vie privée</b>
+Partita ne parle qu'aux serveurs, radios et podcasts que vous ajoutez. Ni compte, ni statistiques, ni publicité, ni pistage, ni services Google.
+
+Partita est libre et open source (GPL-3.0), dérivé de Tempus.

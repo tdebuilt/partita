@@ -4,6 +4,21 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Partita fork: every fork-only build change lives in this file, app/src/fork/, app/src/forkBrand/ and fork/.
+// Only the degoogled flavor, own name, icon, application id and signing key, one universal APK.
+// Signing: keystore.properties at the repository root, otherwise ~/.android/partita-release.properties
+// (storeFile, storePassword, keyAlias, keyPassword). Without either, the release APK is unsigned.
+def releaseKeyFile = rootProject.file("keystore.properties")
+if (!releaseKeyFile.exists()) releaseKeyFile = new File(System.getProperty("user.home"), ".android/partita-release.properties")
+def releaseKey = null
+if (releaseKeyFile.exists()) {
+    releaseKey = new Properties()
+    releaseKeyFile.withInputStream { releaseKey.load(it) }
+}
+// Partita numbering lives in fork/version.properties, so upstream version bumps merge cleanly.
+def forkVersion = new Properties()
+rootProject.file("fork/version.properties").withInputStream { forkVersion.load(it) }
+
 android {
     namespace = 'com.eddyizm.tempus'
     //noinspection GradleDependency
@@ -35,7 +50,8 @@ android {
 
     splits {
         abi {
-            enable = true
+            // Partita fork: one universal APK, the one attached to each release.
+            enable = false
             reset()
             //noinspection ChromeOsAbiSupport
             universalApk = true
@@ -52,24 +68,28 @@ android {
     flavorDimensions += "default"
 
     productFlavors {
-        tempus {
-            dimension = "default"
-            applicationId = 'com.eddyizm.tempus'
-        }
-
         degoogled {
             dimension = "default"
-            applicationId = "com.eddyizm.degoogled.tempus"
+            applicationId = "io.github.tdebuilt.partita"
+            versionCode = forkVersion.getProperty("code") as Integer
+            versionName = forkVersion.getProperty("name")
+            // Upstream's own versionName above is the Tempus release this build is based on.
+            buildConfigField 'String', 'FORK_UPSTREAM_VERSION', "\"${defaultConfig.versionName}\""
         }
+    }
 
-        play {
-            dimension = "default"
-            applicationId = "com.eddyizm.play.tempus"
+    signingConfigs {
+        if (releaseKey != null) create("release") {
+            storeFile = file(releaseKey.getProperty("storeFile"))
+            storePassword = releaseKey.getProperty("storePassword")
+            keyAlias = releaseKey.getProperty("keyAlias")
+            keyPassword = releaseKey.getProperty("keyPassword")
         }
     }
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             shrinkResources = true
             minifyEnabled = true
             debuggable = false
@@ -94,11 +114,65 @@ android {
     }
 
     sourceSets {
-        play {
-            java.srcDirs += ['src/tempus/java']
-            kotlin.srcDirs += ['src/tempus/java']
-            res.srcDirs += ['src/tempus/res']
+        main {
+            res.srcDirs += ['src/fork/res']
         }
+        // Partita fork: name and icon. Build type resources win over the degoogled flavor's own
+        // launcher icon, splash logo and toolbar logo, which stay untouched for clean upstream merges.
+        release {
+            res.srcDirs += ['src/forkBrand/res']
+        }
+        debug {
+            res.srcDirs += ['src/forkBrand/res']
+        }
+    }
+}
+
+/**
+ * Partita fork: upstream strings that say "Tempus" (About, widget, crash screen, greeting...) are rewritten
+ * to "Partita" at build time, in every language, into a generated resource folder. Upstream string files
+ * stay untouched. Technical names (Subsonic client name, LAN service name, User-Agent) live in code and
+ * keep "Tempus", so other Tempus devices and servers still recognise the client.
+ */
+abstract class ForkStringsTask extends DefaultTask {
+    @InputDirectory @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getUpstreamRes()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @TaskAction
+    void run() {
+        def out = outputDir.get().asFile
+        out.deleteDir()
+        def pattern = ~/(?s)<string\s+name="([^"]+)"([^>]*)>(.*?)<\/string>/
+        upstreamRes.get().asFile.eachDirMatch(~/values.*/) { dir ->
+            def entries = []
+            dir.listFiles().findAll { it.name.endsWith(".xml") }.sort().each { file ->
+                (file.getText("UTF-8") =~ pattern).each { all, name, attrs, text ->
+                    if (text.contains("Tempus") && !attrs.contains('translatable="false"')) {
+                        entries << "    <string name=\"${name}\"${attrs}>${text.replace('Tempus', 'Partita')}</string>"
+                    }
+                }
+            }
+            if (entries) {
+                def target = new File(out, dir.name)
+                target.mkdirs()
+                new File(target, "fork_strings.xml").setText(
+                    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n${entries.join('\n')}\n</resources>\n", "UTF-8")
+            }
+        }
+    }
+}
+
+def forkStrings = tasks.register("forkStrings", ForkStringsTask) {
+    upstreamRes = layout.projectDirectory.dir("src/main/res")
+    outputDir = layout.buildDirectory.dir("generated/forkStrings/res")
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(forkStrings, { it.outputDir })
     }
 }
 
@@ -121,6 +195,7 @@ dependencies {
     implementation libs.androidx.splashscreen
     implementation libs.androidx.appcompat
     implementation libs.androidx.swiperefreshlayout
+    implementation 'androidx.palette:palette:1.0.0' // Partita fork: background tint from the cover
 
     // Compose
     implementation platform(libs.androidx.compose.bom)
@@ -150,8 +225,6 @@ dependencies {
     implementation libs.media3.ui
     implementation libs.media3.exoplayer.hls
     implementation libs.media3.datasource.okhttp
-    tempusImplementation libs.media3.cast
-    playImplementation libs.media3.cast
 
     // Route picker. Pulled in transitively by the Cast SDK for the tempus flavor
     // already; declared here at the same version so the degoogled flavor has it too.
@@ -191,3 +264,12 @@ java {
         languageVersion = JavaLanguageVersion.of(21)
     }
 }
+
+// Partita fork: a flavored build writes the APK to outputs/apk/degoogled/release/; also copy it to the
+// unflavored outputs/apk/release/app-release.apk that publishing scripts expect.
+def forkCopyReleaseApk = tasks.register("forkCopyReleaseApk", Copy) {
+    from(layout.buildDirectory.dir("outputs/apk/degoogled/release")) { include "*.apk" }
+    into(layout.buildDirectory.dir("outputs/apk/release"))
+    rename { "app-release.apk" }
+}
+tasks.matching { it.name == "assembleRelease" }.configureEach { finalizedBy(forkCopyReleaseApk) }

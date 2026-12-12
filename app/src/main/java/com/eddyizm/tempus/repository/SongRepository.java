@@ -382,17 +382,21 @@ public class SongRepository {
 
     public MutableLiveData<List<Child>> getSongsByGenres(ArrayList<String> genresId) {
         MutableLiveData<List<Child>> songsByGenre = new MutableLiveData<>();
+        // Partita: keep the songs of every genre, once each; each answer used to replace the previous one.
+        List<Child> songs = new ArrayList<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
         for (String id : genresId) {
             App.getSubsonicClientInstance(false).getAlbumSongListClient().getSongsByGenre(id, 500, 0).enqueue(new Callback<ApiResponse>() {
                 @Override public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
-                    List<Child> songs = new ArrayList<>();
                     if (response.isSuccessful() && response.body() != null && response.body().getSubsonicResponse().getSongsByGenre() != null) {
                         List<Child> returned = response.body().getSubsonicResponse().getSongsByGenre().getSongs();
                         if (returned != null) {
-                            songs.addAll(returned);
+                            for (Child song : returned) {
+                                if (song.getId() == null || seen.add(song.getId())) songs.add(song);
+                            }
                         }
                     }
-                    songsByGenre.setValue(songs);
+                    songsByGenre.setValue(new ArrayList<>(songs));
                 }
                 @Override public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
             });
