@@ -4,7 +4,7 @@ Partita is a fork of [Tempus](https://github.com/eddyizm/tempus) (GPL-3.0), a Su
 It adds a Library screen built for large collections, genre families, and a larger mini player tinted from
 the cover. Everything else is Tempus, built as its `degoogled` flavor (no Google Cast, no Google services).
 
-Base: Tempus `4.33.0`.
+Base: the Tempus release named by `versionName` in `defaultConfig` of `app/build.gradle`.
 
 ## Where the fork lives
 
