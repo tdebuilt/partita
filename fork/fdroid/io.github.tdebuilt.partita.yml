@@ -1,0 +1,76 @@
+# Draft recipe for fdroiddata (metadata/io.github.tdebuilt.partita.yml). Not submitted yet.
+# Before submitting: set versionName, versionCode and commit to the latest release, then run
+# `fdroid lint` and `fdroid build`.
+Categories:
+  - Online Media Player
+  - Podcast
+  - Radio
+License: GPL-3.0-only
+AuthorName: tdebuilt
+SourceCode: https://github.com/tdebuilt/partita
+IssueTracker: https://github.com/tdebuilt/partita/issues
+Changelog: https://github.com/tdebuilt/partita/releases
+
+AutoName: Partita
+
+RepoType: git
+Repo: https://github.com/tdebuilt/partita.git
+Binaries: https://github.com/tdebuilt/partita/releases/download/v%v/partita-%v.apk
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 9
+    commit: 37c71f42ca3e03f92e39bce610682abcb515ed3d
+    subdir: app
+    sudo:
+      - apt-get update
+      - apt-get install -y make ninja-build cmake nasm zip
+    gradle:
+      - degoogled
+    srclibs:
+      - media-moneytoo@1.9.2
+      - FFmpeg@bda1c6f1f9041910ec5b2c279a08861203a1c95c
+    prebuild: sed -i -e '/foojay/d' ../settings.gradle
+    scandelete:
+      - libs/
+    build:
+      - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+      - mkdir -p ../libs
+      - export ROOT_LIBS_DIR="$(realpath ../libs)"
+      - export FFMPEG_EXT_PATH="$$media-moneytoo$$/libraries/decoder_ffmpeg/src/main"
+      - export HOST_PLATFORM="$(uname -s | tr '[:upper:]' '[:lower:]')-x86_64"
+      - export ANDROID_ABI=24
+      - export ENABLED_DECODERS=(alac)
+      - pushd "${FFMPEG_EXT_PATH}/jni"
+      - ln -sf "$$FFmpeg$$" ffmpeg
+      - sed -i 's/^LDFLAGS="/LDFLAGS="-Wl,--build-id=none /' $$media-moneytoo$$/libraries/decoder_ffmpeg/src/main/jni/build_ffmpeg.sh
+      - export CFLAGS="-fno-ident -ffile-prefix-map=${PWD}=. -fdebug-prefix-map=${PWD}=.
+        -Wl,--build-id=none"
+      - export LDFLAGS="-Wl,--build-id=none"
+      - export SOURCE_DATE_EPOCH=0
+      - export ARFLAGS="rcsD"
+      - ./build_ffmpeg.sh "${FFMPEG_EXT_PATH}" "$$NDK$$" "${HOST_PLATFORM}" "${ANDROID_ABI}"
+        "${ENABLED_DECODERS[@]}"
+      - popd
+      - cd "$$media-moneytoo$$"
+      - ./gradlew :lib-decoder-ffmpeg:bundleReleaseAar
+      - mkdir -p /tmp/aar_strip
+      - cp libraries/decoder_ffmpeg/buildout/outputs/aar/lib-decoder-ffmpeg-release.aar
+        /tmp/aar_strip/
+      - cd /tmp/aar_strip
+      - unzip -q lib-decoder-ffmpeg-release.aar
+      - rm lib-decoder-ffmpeg-release.aar
+      - find . -name "*.so" -exec "$$NDK$$/toolchains/llvm/prebuilt/${HOST_PLATFORM}/bin/llvm-strip"
+        --remove-section=.note.gnu.build-id {} \;
+      - zip -q -X -r "${ROOT_LIBS_DIR}/lib-decoder-ffmpeg-release.aar" *
+      - rm -rf /tmp/aar_strip
+      - cd ..
+    ndk: 29.0.14206865
+
+AllowedAPKSigningKeys: e8c8228b14540271f78c04f3dd7ae9e863a9246484f87b3cfe8bf9c6e81d770c
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[\d.]+$
+UpdateCheckData: fork/version.properties|code=(\d+)|.|name=(.*)
+CurrentVersion: 1.0.0
+CurrentVersionCode: 9

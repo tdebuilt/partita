@@ -19,6 +19,13 @@ What Partita changes:
 - **A larger mini player**: bigger cover, a previous button and a large round play button, tinted from
   the cover of the current track.
 
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Albums" width="180">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Genres by family" width="180">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="Artists" width="180">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="An album" width="180">
+</p>
+
 ## Install
 
 Partita needs Android 7.0 or later. It is not on Google Play or F-Droid: it is distributed as an APK in

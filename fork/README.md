@@ -66,6 +66,20 @@ A release build is signed with `keystore.properties` at the repository root (see
 `keystore.properties_sample`), otherwise `~/.android/partita-release.properties`. Without either the
 release APK is unsigned.
 
+## Store screenshots
+
+Rendered without a phone, with the invented library of `FakeSubsonicServer`, into `fastlane/metadata`:
+`./gradlew testDegoogledDebugUnitTest -Pscreenshots --tests '*StoreScreenshots*'`.
+
+## F-Droid
+
+Not submitted yet. The draft recipe, [`fdroid/io.github.tdebuilt.partita.yml`](fdroid/io.github.tdebuilt.partita.yml),
+is the one of Tempus with Partita's names. F-Droid refuses the prebuilt
+`libs/lib-decoder-ffmpeg-release.aar`: the recipe deletes `libs/` and builds the library from the FFmpeg and
+Media3 sources first. Checked on 2026-12-13 by running its steps on `v1.0.0`: the native libraries are
+identical to those of `libs/`, and the content of the APK to that of the released one. Keep the FFmpeg commit, the
+Media3 version and the NDK in step with upstream's recipe at each upstream merge.
+
 ## Before a Play Store release
 
 - Privacy policy: [`PRIVACY_POLICY.md`](../PRIVACY_POLICY.md).
@@ -74,5 +88,5 @@ release APK is unsigned.
   (remote playback on the local network).
 - `usesCleartextTraffic` is on, inherited from upstream: many self-hosted servers answer in plain HTTP on
   the local network. Explain it in the review, or limit it with a network security config.
-- Screenshots and feature graphic of Partita (upstream's were removed with its listing).
+- Feature graphic of Partita (upstream's was removed with its listing).
 - Play App Signing re-signs with Google's key: Play builds and builds signed here do not update each other.
