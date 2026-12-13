@@ -1,6 +1,6 @@
 # Partita
 
-[![Latest release](https://img.shields.io/github/v/release/tdebuilt/partita?include_prereleases)](https://github.com/tdebuilt/partita/releases)
+[![Latest release](https://img.shields.io/github/v/release/tdebuilt/partita)](https://github.com/tdebuilt/partita/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/github/license/tdebuilt/partita)](LICENSE)
 
 A music player for Android that plays your own library from a Subsonic-compatible server: Navidrome,
@@ -38,13 +38,15 @@ this repository's [releases](https://github.com/tdebuilt/partita/releases).
 1. Install [Obtainium](https://github.com/ImranR98/Obtainium).
 2. Tap the badge above on your phone, or in Obtainium tap **Add app** and paste
    `https://github.com/tdebuilt/partita`.
-3. While Partita is in release candidates (versions like `1.0.0-rc6`), turn on **Include prereleases**
-   in the app's settings in Obtainium, then tap **Install**. Obtainium then offers each new version.
+3. Tap **Install**. Obtainium then checks for new releases and offers updates.
+
+To also receive release candidates (versions like `1.1.0-rc1`), turn on **Include prereleases** in the
+app's settings in Obtainium.
 
 ### By hand
 
-1. Open the [releases](https://github.com/tdebuilt/partita/releases) on your phone and download
-   `partita-<version>.apk` from the newest one.
+1. Open the [latest release](https://github.com/tdebuilt/partita/releases/latest) on your phone and
+   download `partita-<version>.apk`.
 2. Open the file. Android asks once to allow installs from your browser or file manager: allow it, then
    tap **Install**.
 3. For an update, install the newer APK the same way: your servers and settings are kept.
@@ -88,3 +90,5 @@ See [`fork/README.md`](fork/README.md): what the fork changes, build, signing an
 GPL-3.0, see [`LICENSE`](LICENSE). Partita is a fork of [Tempus](https://github.com/eddyizm/tempus) by
 eddyizm, itself a fork of [Tempo](https://github.com/CappielloAntonio/tempo) by CappielloAntonio. Partita
 changes © 2026 tdelix. Partita is not affiliated with the Tempus or Tempo projects.
+
+More from the same author: [github.com/tdebuilt](https://github.com/tdebuilt).
