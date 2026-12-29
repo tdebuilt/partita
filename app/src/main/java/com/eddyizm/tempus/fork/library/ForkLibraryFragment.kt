@@ -42,6 +42,7 @@ import com.eddyizm.tempus.subsonic.models.Genre
 import com.eddyizm.tempus.subsonic.models.MusicFolder
 import com.eddyizm.tempus.subsonic.models.Playlist
 import com.eddyizm.tempus.ui.activity.MainActivity
+import com.eddyizm.tempus.ui.dialog.PlaylistEditorDialog
 import com.eddyizm.tempus.util.Constants
 import com.eddyizm.tempus.util.TileSizeManager
 import com.eddyizm.tempus.viewmodel.AlbumCatalogueViewModel
@@ -505,6 +506,14 @@ class ForkLibraryFragment : Fragment(), ClickCallback {
                 shownFolderId = folderId
                 reload()
             }
+        }
+
+        // As in upstream's LibraryFragment (#1429). A deletion made while another screen covers this one is
+        // kept by the fragment manager and delivered when the view comes back.
+        activity.supportFragmentManager.setFragmentResultListener(PlaylistEditorDialog.DELETED_REQUEST_KEY, owner) { _, result ->
+            val deleted = result.getString(PlaylistEditorDialog.KEY_DELETED_PLAYLIST_ID)
+            playlists = playlists.filterNot { it.id == deleted }
+            if (tab == LibraryTab.PLAYLISTS) render()
         }
 
         ensureLoaded()
